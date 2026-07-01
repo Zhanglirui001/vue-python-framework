@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { h, ref, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { api } from '@/utils/request'
 import type { HealthCheck } from '@/types'
@@ -20,65 +20,69 @@ onMounted(async () => {
 })
 
 // SVG 图标组件
-const UserIcon = () => ({
-  type: 'svg' as const,
-  props: {
+const UserIcon = () => h(
+  'svg',
+  {
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
     'stroke-width': '2',
-    style: { width: '24px', height: '24px' }
+    width: '24',
+    height: '24',
   },
-  children: [
-    { type: 'path', props: { d: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2' } },
-    { type: 'circle', props: { cx: '9', cy: '7', r: '4' } },
-    { type: 'path', props: { d: 'M23 21v-2a4 4 0 0 0-3-3.87' } },
-    { type: 'path', props: { d: 'M16 3.13a4 4 0 0 1 0 7.75' } }
+  [
+    h('path', { d: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2' }),
+    h('circle', { cx: '9', cy: '7', r: '4' }),
+    h('path', { d: 'M23 21v-2a4 4 0 0 0-3-3.87' }),
+    h('path', { d: 'M16 3.13a4 4 0 0 1 0 7.75' }),
   ]
-})
+)
 
-const ChartIcon = () => ({
-  type: 'svg' as const,
-  props: {
+const ChartIcon = () => h(
+  'svg',
+  {
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
     'stroke-width': '2',
-    style: { width: '24px', height: '24px' }
+    width: '24',
+    height: '24',
   },
-  children: [
-    { type: 'polyline', props: { points: '22 12 18 12 15 21 9 3 6 12 2 12' } }
+  [
+    h('polyline', { points: '22 12 18 12 15 21 9 3 6 12 2 12' }),
   ]
-})
+)
 
-const BoxIcon = () => ({
-  type: 'svg' as const,
-  props: {
+const BoxIcon = () => h(
+  'svg',
+  {
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
     'stroke-width': '2',
-    style: { width: '24px', height: '24px' }
+    width: '24',
+    height: '24',
   },
-  children: [
-    { type: 'path', props: { d: 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z' } }
+  [
+    h('path', { d: 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z' }),
   ]
-})
+)
 
-const SettingIcon = () => ({
-  type: 'svg' as const,
-  props: {
+const SettingIcon = () => h(
+  'svg',
+  {
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
     'stroke-width': '2',
-    style: { width: '24px', height: '24px' }
+    width: '24',
+    height: '24',
   },
-  children: [
-    { type: 'circle', props: { cx: '12', cy: '12', r: '3' } },
-    { type: 'path', props: { d: 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z' } }
+  [
+    h('circle', { cx: '12', cy: '12', r: '3' }),
+    h('path', { d: 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z' }),
   ]
-})
+)
 
 const stats = [
   { title: '用户总数', value: '1,234', icon: UserIcon, color: '#667eea' },
@@ -226,6 +230,25 @@ const features = [
   align-items: center;
   justify-content: center;
   color: #fff;
+}
+
+.stat-icon,
+.feature-icon {
+  flex: 0 0 auto;
+}
+
+.stat-icon :deep(.n-icon),
+.feature-icon :deep(.n-icon) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon :deep(svg),
+.feature-icon :deep(svg) {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 
 .stat-info {

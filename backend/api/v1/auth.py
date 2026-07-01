@@ -1,17 +1,19 @@
 """Authentication endpoints."""
 
-from datetime import timedelta
+import logging
+from datetime import datetime, timedelta, timezone
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
 from core.config import settings
-from core.deps import TokenData
+from core.deps import TokenData, get_current_user
 from schemas import Token, User
 from utils.crypto import decrypt
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 # 硬编码的测试用户（生产环境请使用数据库）
@@ -29,9 +31,9 @@ def create_access_token(data: dict, expires_delta: timedelta | None = None) -> s
     from jose import jwt
 
     to_encode = data.copy()
-    expire = timedelta(minutes=settings.access_token_expire_minutes)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
     if expires_delta:
-        expire = expires_delta
+        expire = datetime.now(timezone.utc) + expires_delta
     to_encode.update({"exp": expire})
     encoded_jwt = jwt.encode(
         to_encode,
@@ -63,7 +65,8 @@ async def login(login_data: LoginRequest) -> LoginResponse:
     try:
         # 解密密码
         decrypted_password = decrypt(login_data.password)
-    except Exception as e:
+    except Exception:
+        logger.exception("Failed to decrypt login password")
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="密码解密失败",
@@ -94,8 +97,8 @@ async def login(login_data: LoginRequest) -> LoginResponse:
 
 
 @router.get("/me", response_model=User)
-async def get_current_user(
-    current_user: Annotated[TokenData, Depends()]
+async def get_current_user_info(
+    current_user: Annotated[TokenData, Depends(get_current_user)]
 ) -> User:
     """获取当前登录用户信息"""
     user_info = TEST_USERS.get(current_user.user_id or "")

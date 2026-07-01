@@ -4,8 +4,9 @@
  */
 import CryptoJS from 'crypto-js'
 
-// 密钥 - 生产环境应使用环境变量
-const SECRET_KEY = 'vue-python-fw-2024-secret-key-aes'
+// 密钥和 IV - 必须与后端保持一致；AES 只接受 16/24/32 字节 key，这里使用 SHA-256 派生 32 字节 key
+const SECRET_KEY = CryptoJS.SHA256('vue-python-fw-2024-secret-key-aes')
+const IV = CryptoJS.enc.Utf8.parse('1234567890123456')
 
 /**
  * 加密字符串
@@ -13,8 +14,12 @@ const SECRET_KEY = 'vue-python-fw-2024-secret-key-aes'
  * @returns 加密后的 base64 字符串
  */
 export function encrypt(plainText: string): string {
-  const encrypted = CryptoJS.AES.encrypt(plainText, SECRET_KEY)
-  return encrypted.toString()
+  const encrypted = CryptoJS.AES.encrypt(plainText, SECRET_KEY, {
+    iv: IV,
+    mode: CryptoJS.mode.CBC,
+    padding: CryptoJS.pad.Pkcs7,
+  })
+  return encrypted.ciphertext.toString(CryptoJS.enc.Base64)
 }
 
 /**
@@ -23,7 +28,11 @@ export function encrypt(plainText: string): string {
  * @returns 解密后的明文
  */
 export function decrypt(cipherText: string): string {
-  const decrypted = CryptoJS.AES.decrypt(cipherText, SECRET_KEY)
+  const decrypted = CryptoJS.AES.decrypt(cipherText, SECRET_KEY, {
+    iv: IV,
+    mode: CryptoJS.mode.CBC,
+    padding: CryptoJS.pad.Pkcs7,
+  })
   return decrypted.toString(CryptoJS.enc.Utf8)
 }
 

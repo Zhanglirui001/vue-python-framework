@@ -1,6 +1,7 @@
 """加密工具模块 - 使用 AES 对称加密，解密前端传递的加密密码"""
 
 import base64
+import hashlib
 import json
 from typing import Any
 
@@ -8,8 +9,8 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.backends import default_backend
 
 
-# 密钥 - 必须与前端一致
-SECRET_KEY = b"vue-python-fw-2024-secret-key-aes"
+# 密钥 - 必须与前端一致；AES 只接受 16/24/32 字节 key，这里使用 SHA-256 派生 32 字节 key
+SECRET_KEY = hashlib.sha256(b"vue-python-fw-2024-secret-key-aes").digest()
 
 
 def _pad(data: bytes) -> bytes:
